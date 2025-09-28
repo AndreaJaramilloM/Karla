@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrix Love</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    // Ajustar al tamaño de la pantalla
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    // Palabras románticas
+    const palabras = ["❤️", "Te Quiero ", "Mi Cachetoncito", "💕", "J & K"];
+
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    // Arreglo para las posiciones en Y de cada columna
+    const drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function draw() {
+      // Fondo semitransparente para efecto de desvanecimiento
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ff4da6"; // Rosa romántico
+      ctx.font = fontSize + "px Arial";
+
+      for (let i = 0; i < drops.length; i++) {
+        // Selecciona una palabra al azar
+        const text = palabras[Math.floor(Math.random() * palabras.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        // Reinicia la caída con probabilidad aleatoria
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 50);
+  </script>
+</body>
+</html>
